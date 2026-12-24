@@ -67,6 +67,9 @@ android {
 
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
+
+            // Allows unofficial builds to be installed next to the official app
+            getProperty("application.id.suffix")?.let { applicationIdSuffix = it }
         }
 
         getByName("debug") {

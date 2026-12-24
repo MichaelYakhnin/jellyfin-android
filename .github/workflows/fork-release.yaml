@@ -1,0 +1,79 @@
+name: Fork / Release
+
+# Branch pushes only check that the release variant builds (unsigned).
+# Tags such as v2.7.3-fork.1 build a signed APK and publish it as a GitHub release.
+on:
+  push:
+    branches:
+      - fork-release
+    tags:
+      - v*-fork.*
+
+permissions:
+  contents: read
+
+env:
+  APPLICATION_ID_SUFFIX: .fork
+
+jobs:
+  check:
+    name: Check release build
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Java
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version-file: .tools-versions
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6.3.0
+      - name: Assemble unsigned release APK
+        run: ./gradlew assembleProprietaryRelease
+
+  publish:
+    name: Publish signed APK
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Java
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version-file: .tools-versions
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6.3.0
+      - name: Decode keystore
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Add the KEYSTORE and KEYSTORE_PASSWORD repository secrets first"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE" | base64 --decode --ignore-garbage > "$RUNNER_TEMP/keystore.jks"
+      - name: Assemble signed release APK
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: jellyfin-fork
+          SIGNING_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: JELLYFIN_VERSION="${GITHUB_REF_NAME#v}" ./gradlew assembleProprietaryRelease
+      - name: Verify signature
+        run: |
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs \
+            app/build/outputs/apk/proprietary/release/*-proprietary-release.apk
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" app/build/outputs/apk/proprietary/release/*-proprietary-release.apk \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "Unofficial build of Jellyfin for Android, not made or supported by the Jellyfin project. Adds a \"Group by letter in Android Auto\" setting (Music player section). Turn it off to open albums, artists and audiobooks directly as thumbnails. Installs next to the official app."
