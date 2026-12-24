@@ -93,6 +93,9 @@
     <string name="pref_music_notification_always_dismissible_title">Dismissible player notification</string>
     <string name="pref_music_notification_always_dismissible_summary_off">The notification can only be dismissed when playback is paused</string>
     <string name="pref_music_notification_always_dismissible_summary_on">The notification can always be dismissed, even when playing media</string>
+    <string name="pref_android_auto_group_by_letter_title">Group by letter in Android Auto</string>
+    <string name="pref_android_auto_group_by_letter_summary_off">Albums, artists and audiobooks are shown directly, unless the library is too large to fit in a single list</string>
+    <string name="pref_android_auto_group_by_letter_summary_on">Albums, artists and audiobooks are grouped by their first letter</string>
     <string name="pref_category_video_player">Video player</string>
     <string name="pref_video_player_type_title">Video player type</string>
     <string name="video_player_web">Web player</string>

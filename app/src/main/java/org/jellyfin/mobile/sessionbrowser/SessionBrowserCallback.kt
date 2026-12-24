@@ -22,6 +22,7 @@ import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.guava.future
 import kotlinx.serialization.json.Json
 import org.jellyfin.mobile.R
+import org.jellyfin.mobile.app.AppPreferences
 import org.jellyfin.mobile.sessionbrowser.page.AlbumLibraryPage
 import org.jellyfin.mobile.sessionbrowser.page.AlbumsAlphaLibraryPage
 import org.jellyfin.mobile.sessionbrowser.page.AlbumsLibraryPage
@@ -51,6 +52,7 @@ import timber.log.Timber
 class SessionBrowserCallback(
     private val context: Context,
     private val api: ApiClient,
+    appPreferences: AppPreferences,
 ) : MediaLibrarySession.Callback {
     companion object {
         const val MAX_PAGE_SIZE = 250
@@ -59,7 +61,7 @@ class SessionBrowserCallback(
 
     val pages = listOf(
         RootLibraryPage(api),
-        UserViewLibraryPage(context),
+        UserViewLibraryPage(context, api, appPreferences),
         AlbumsLibraryPage(api),
         AlbumsAlphaLibraryPage,
         AlbumLibraryPage(api),
