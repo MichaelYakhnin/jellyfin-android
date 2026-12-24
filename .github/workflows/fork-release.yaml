@@ -70,10 +70,16 @@ jobs:
         run: |
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs \
             app/build/outputs/apk/proprietary/release/*-proprietary-release.apk
-      - name: Create GitHub release
+      - name: Publish APK to GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" app/build/outputs/apk/proprietary/release/*-proprietary-release.apk \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" \
-            --notes "Unofficial build of Jellyfin for Android, not made or supported by the Jellyfin project. Adds a \"Group by letter in Android Auto\" setting (Music player section). Turn it off to open albums, artists and audiobooks directly as thumbnails. Installs next to the official app."
+          apk=$(ls app/build/outputs/apk/proprietary/release/*-proprietary-release.apk)
+          # The release already exists when the tag was created from GitHub's release page
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$apk" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$apk" \
+              --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" \
+              --notes "Unofficial build of Jellyfin for Android, not made or supported by the Jellyfin project. Adds a \"Group by letter in Android Auto\" setting (Music player section). Turn it off to open albums, artists and audiobooks directly as thumbnails. Installs next to the official app."
+          fi
