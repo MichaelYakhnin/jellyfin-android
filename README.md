@@ -43,6 +43,23 @@
 <a href="https://repo.jellyfin.org/releases/client/android/">Download archive</a>
 </p>
 
+## About this fork
+
+This is an unofficial fork of [jellyfin/jellyfin-android](https://github.com/jellyfin/jellyfin-android). It is not made or supported by the Jellyfin project. The store links and badges above are for the official app, which does not include the change below.
+
+### Android Auto: optional A-Z screen
+
+Since version 2.7, Albums, Artists and Audiobooks in Android Auto open an A-Z list before showing any items ([jellyfin/jellyfin-android#2230](https://github.com/jellyfin/jellyfin-android/issues/2230)). This fork adds a **Group by letter in Android Auto** setting, found in the app settings under **Music player**:
+
+- **On** (default): items are grouped by their first letter, as in the official app.
+- **Off**: albums, artists and audiobooks open directly as thumbnails.
+
+Lists with more than 250 items always keep the A-Z screen, because the app loads at most 250 items per list and the rest would be unreachable. The same happens if the number of items can't be retrieved from the server.
+
+To use an APK that wasn't installed from a store in Android Auto, turn on **Unknown sources** in Android Auto's developer settings.
+
+## About the app
+
 Jellyfin Mobile is an Android app that connects to Jellyfin instances and integrates with the [official web client](https://github.com/jellyfin/jellyfin-web).
 We welcome all contributions and pull requests! If you have a larger feature in mind please open an issue so we can discuss the implementation before you start.
 Even though the client is only a web wrapper there are still lots of improvements and bug fixes that can be accomplished with Android and Kotlin knowledge.
