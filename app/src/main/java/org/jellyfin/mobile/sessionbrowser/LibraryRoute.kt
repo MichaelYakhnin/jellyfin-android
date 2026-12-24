@@ -26,7 +26,7 @@ sealed interface LibraryRoute {
     data class Library(val libraryId: UUID, val collectionType: CollectionType? = null) : LibraryRoute
 
     @Serializable
-    data class Albums(val libraryId: UUID, val startLetter: String) : LibraryRoute
+    data class Albums(val libraryId: UUID, val startLetter: String? = null) : LibraryRoute
 
     @Serializable
     data class AlbumsAlpha(val libraryId: UUID) : LibraryRoute
@@ -35,13 +35,13 @@ sealed interface LibraryRoute {
     data class Album(val albumId: UUID) : LibraryRoute
 
     @Serializable
-    data class AudioBooks(val libraryId: UUID, val startLetter: String) : LibraryRoute
+    data class AudioBooks(val libraryId: UUID, val startLetter: String? = null) : LibraryRoute
 
     @Serializable
     data class AudioBooksAlpha(val libraryId: UUID) : LibraryRoute
 
     @Serializable
-    data class Artists(val libraryId: UUID, val startLetter: String) : LibraryRoute
+    data class Artists(val libraryId: UUID, val startLetter: String? = null) : LibraryRoute
 
     @Serializable
     data class ArtistsAlpha(val libraryId: UUID) : LibraryRoute

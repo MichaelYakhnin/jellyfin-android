@@ -101,6 +101,12 @@ class SettingsFragment : Fragment(), BackPressInterceptor {
             summaryRes = R.string.pref_music_notification_always_dismissible_summary_off
             summaryOnRes = R.string.pref_music_notification_always_dismissible_summary_on
         }
+        checkBox(Constants.PREF_ANDROID_AUTO_GROUP_BY_LETTER) {
+            titleRes = R.string.pref_android_auto_group_by_letter_title
+            summaryRes = R.string.pref_android_auto_group_by_letter_summary_off
+            summaryOnRes = R.string.pref_android_auto_group_by_letter_summary_on
+            defaultValue = true
+        }
         categoryHeader(PREF_CATEGORY_VIDEO_PLAYER) {
             titleRes = R.string.pref_category_video_player
         }
