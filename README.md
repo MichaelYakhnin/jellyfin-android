@@ -47,6 +47,10 @@
 
 This is an unofficial fork of [jellyfin/jellyfin-android](https://github.com/jellyfin/jellyfin-android). It is not made or supported by the Jellyfin project. The store links and badges above are for the official app, which does not include the change below.
 
+### Download
+
+Get the signed APK from the [releases page](https://github.com/MichaelYakhnin/jellyfin-android/releases/latest). It installs next to the official app, so you need to sign in to your server again. Both apps are named "Jellyfin".
+
 ### Android Auto: optional A-Z screen
 
 Since version 2.7, Albums, Artists and Audiobooks in Android Auto open an A-Z list before showing any items ([jellyfin/jellyfin-android#2230](https://github.com/jellyfin/jellyfin-android/issues/2230)). This fork adds a **Group by letter in Android Auto** setting, found in the app settings under **Music player**:
