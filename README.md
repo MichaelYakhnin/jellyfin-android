@@ -49,7 +49,7 @@ This is an unofficial fork of [jellyfin/jellyfin-android](https://github.com/jel
 
 ### Download
 
-Get the signed APK from the [releases page](https://github.com/MichaelYakhnin/jellyfin-android/releases/latest). It installs next to the official app, so you need to sign in to your server again. Both apps are named "Jellyfin".
+Get the signed APK from the [releases page](https://github.com/MichaelYakhnin/jellyfin-android/releases/latest). It installs next to the official app, so you need to sign in to your server again. It is named **Jellyfin Fork** and has a green icon, so you can tell the two apart.
 
 ### Android Auto: optional A-Z screen
 
